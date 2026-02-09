@@ -1,0 +1,156 @@
+/* ----------------------------------- */
+/* 1. Estilos Gerais e Dark Mode */
+/* ----------------------------------- */
+body {
+  font-family: "Arial", sans-serif;
+  /* Fundo escuro para simular cinema */
+  background-color: #141414;
+  color: #f4f4f4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+main {
+  background-color: #1f1f1f;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+  max-width: 800px;
+  width: 95%;
+}
+
+header h1 {
+  color: #e50914; /* Vermelho vibrante, cor de destaque de cinema */
+  margin-bottom: 30px;
+  font-size: 2.2em;
+}
+
+main p {
+  font-size: 1.1em;
+  color: #ccc;
+}
+
+/* ----------------------------------- */
+/* 2. Estilos dos Botões de Humor */
+/* ----------------------------------- */
+#container-humores {
+  display: flex;
+  flex-wrap: wrap; /* Permite quebrar linha em telas pequenas */
+  justify-content: center;
+  gap: 15px;
+  margin: 25px 0 40px 0;
+}
+
+.btn-humor {
+  background-color: #333;
+  color: #e50914; /* Cor de destaque no texto */
+  border: 2px solid #e50914;
+  padding: 12px 25px;
+  border-radius: 50px; /* Botões arredondados (pills) */
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  font-size: 1em;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.btn-humor:hover {
+  background-color: #e50914; /* Inverte as cores no hover */
+  color: #fff;
+  box-shadow: 0 0 15px rgba(229, 9, 20, 0.7);
+}
+
+/* ----------------------------------- */
+/* 3. Estilos da Área de Sugestão (O Card) */
+/* ----------------------------------- */
+
+#area-sugestao {
+  margin-top: 40px;
+  border-top: 1px solid #444;
+  padding-top: 30px;
+}
+
+#area-sugestao h2 {
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+/* Card Principal do Filme */
+.card-filme {
+  display: flex;
+  flex-direction: row; /* Layout horizontal: Poster + Informação */
+  background-color: #2a2a2a;
+  border-radius: 10px;
+  overflow: hidden; /* Garante que a imagem se ajuste ao border-radius */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  text-align: left;
+  transition: transform 0.3s;
+}
+
+.card-filme:hover {
+  transform: translateY(-5px); /* Efeito sutil no hover */
+}
+
+.card-filme img {
+  width: 35%; /* O poster ocupa 35% da largura do card */
+  max-width: 200px; /* Limite de tamanho */
+  height: auto;
+  object-fit: cover;
+}
+
+.info-filme {
+  width: 65%; /* O resto do espaço */
+  padding: 20px 25px;
+}
+
+.info-filme h3 {
+  color: #ffc107; /* Amarelo/Dourado para o título (destaque) */
+  margin-top: 0;
+  font-size: 1.5em;
+  margin-bottom: 10px;
+}
+
+.info-filme strong {
+  color: #aaa;
+}
+
+.info-filme p {
+  font-size: 0.95em;
+  line-height: 1.5;
+  color: #ccc;
+  margin-bottom: 8px;
+}
+
+/* Media Queries para Responsividade (Mobile) */
+@media (max-width: 650px) {
+  .card-filme {
+    flex-direction: column; /* Em telas pequenas, o layout fica vertical */
+    text-align: center;
+    align-items: center;
+  }
+
+  .card-filme img {
+    width: 60%;
+    max-width: 180px;
+    margin-top: 15px;
+  }
+
+  .info-filme {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .info-filme h3 {
+    font-size: 1.3em;
+  }
+
+  .btn-humor {
+    padding: 10px 20px;
+    font-size: 0.9em;
+  }
+}
